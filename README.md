@@ -1,2 +1,20 @@
-# vault-password-manager
-Local encrypted password manager for Android and iOS, with a mobile web app hosted on GitHub Pages.
+# Vault
+
+مدير كلمات مرور محلي يعمل على الهاتف من المتصفح، ويُبنى أيضًا كتطبيق Android وiOS باستخدام Expo.
+
+## تشغيل نسخة الويب
+
+يُنشر التطبيق تلقائيًا على GitHub Pages عند كل تحديث لفرع `main`. بعد نجاح أول تشغيل لـ **Deploy to GitHub Pages**، افتح:
+
+`https://omar-algen.github.io/vault-password-manager/`
+
+يمكن تثبيت الصفحة على الشاشة الرئيسية من قائمة المتصفح. صفحة التطبيق عامة، لكن كلمات المرور لا تُرفع إلى GitHub أو أي خادم: نسخة الويب تستخدم PBKDF2 لاشتقاق مفتاح من كلمة المرور الرئيسية، ثم AES-GCM لتشفير الخزنة في تخزين المتصفح المحلي. استخدم كلمة مرور رئيسية قوية، ولا تمسح بيانات الموقع إذا لم يكن لديك نسخة احتياطية.
+
+## التطوير
+
+```sh
+npm ci
+npx expo start
+```
+
+يحتاج بناء Android وiOS الأصلي إلى بيئة بناء مناسبة؛ ويمكن تجربة واجهة الويب محليًا عبر `npx expo start --web`.
